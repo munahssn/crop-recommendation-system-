@@ -94,7 +94,7 @@ def show_recommendation(model, input_data: pd.DataFrame) -> None:
     confidence_table["Confidence"] = confidence_table["Confidence"].map("{:.1%}".format)
 
     st.metric("Recommended crop", prediction.title())
-    st.dataframe(confidence_table, hide_index=True, use_container_width=True)
+    st.dataframe(confidence_table, hide_index=True, width="stretch")
 
 
 def main() -> None:
@@ -109,7 +109,7 @@ def main() -> None:
     with st.expander("Dataset summary"):
         st.write(f"Rows: {data.shape[0]}")
         st.write(f"Crops: {data['label'].nunique()}")
-        st.dataframe(data.describe(), use_container_width=True)
+        st.dataframe(data.describe(), width="stretch")
 
 
 if __name__ == "__main__":

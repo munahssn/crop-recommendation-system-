@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crop Recommendation System</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.css"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      // Runs the Streamlit app entirely in the browser with stlite (Python via Pyodide).
+      // The first load downloads Python + scikit-learn, so it takes a little while.
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.js";
+
+      mount(
+        {
+          requirements: ["scikit-learn", "joblib"],
+          entrypoint: "app.py",
+          files: {
+            "app.py": { url: "./app.py" },
+            "train_model.py": { url: "./train_model.py" },
+            "dataset/Crop_recommendation.csv": { url: "./dataset/Crop_recommendation.csv" },
+          },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>

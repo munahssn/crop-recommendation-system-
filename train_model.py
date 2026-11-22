@@ -1,9 +1,8 @@
+import sys
 from pathlib import Path
 
 import joblib
-import matplotlib.pyplot as plt
 import pandas as pd
-import seaborn as sns
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
@@ -41,7 +40,8 @@ def build_model() -> Pipeline:
                 RandomForestClassifier(
                     n_estimators=100,
                     random_state=RANDOM_STATE,
-                    n_jobs=-1,
+                    # the browser version (Pyodide) can't run parallel jobs
+                    n_jobs=1 if sys.platform == "emscripten" else -1,
                 ),
             ),
         ]
@@ -55,6 +55,10 @@ def save_confusion_matrix(
     output_path: Path = CHART_PATH,
 ) -> None:
     """Save a confusion matrix chart showing prediction mistakes."""
+    # Imported here so the web app (which never draws this chart) doesn't need them
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     labels = sorted(test_target.unique())
